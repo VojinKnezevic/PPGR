@@ -8,6 +8,8 @@ def line_through_the_points(p, q):
 
 def intersection_of_lines(l1, l2):
     p = np.cross(l1, l2)
+    if abs(p[2]) < 1e-9:  
+        return p   # NE radimo normalizaciju
     return p / p[2]
 
 def osmoteme(points):
@@ -27,7 +29,9 @@ def osmoteme(points):
     
     P4 = intersection_of_lines(p3, q8)
     
-    return P4
+    if abs(P4[2]) < 1e-9:
+        return P4   # beskonačna tačka u homogenim koordinatama
+    return P4 / P4[2]
     
     
 P1 = (690, 412)
